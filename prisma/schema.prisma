@@ -1,0 +1,185 @@
+// Esquema do banco – Fichas RPG (D&D e Ordem Paranormal)
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  sessions     Session[]
+  books        Book[]
+  templates    SheetTemplate[]
+  presets      TablePreset[]
+  sheets       Sheet[]
+  aiUsage      AiUsage[]
+}
+
+model Session {
+  id        String   @id // hash SHA-256 do token do cookie
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+/// Livro de regras privado do usuário (PDF). Indexado uma única vez em segundo plano.
+model Book {
+  id           String     @id @default(cuid())
+  userId       String
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  system       String     // "dnd" | "op"
+  version      String     // ex.: "dnd-5e-2024", "dnd-5e-2014", "op-1"
+  edition      String     @default("") // edição/revisão informada pelo usuário
+  language     String     @default("pt-BR")
+  category     String     // "basico" | "suplemento" | "casa"
+  fileHash     String
+  filePath     String
+  fileSize     Int
+  pageCount    Int        @default(0)
+  revision     Int        @default(1) // aumenta quando o arquivo é substituído
+  status       String     @default("pendente") // pendente | processando | pronto | parcial | erro
+  progress     Int        @default(0) // 0..100
+  error        String?
+  ocrPages     Int        @default(0)
+  failedPages  Json       @default("[]") // [{page, reason}]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  pages        BookPage[]
+  chunks       BookChunk[]
+
+  @@unique([userId, fileHash])
+  @@index([userId, system])
+}
+
+model BookPage {
+  id           String  @id @default(cuid())
+  bookId       String
+  book         Book    @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  pageIndex    Int     // posição no arquivo (1 = primeira página do PDF)
+  printedLabel String? // numeração impressa, apenas quando identificada
+  method       String  // "texto" | "ocr" | "falha"
+  reason       String?
+  chars        Int     @default(0)
+  text         String  @default("")
+
+  @@unique([bookId, pageIndex])
+}
+
+/// Trecho indexado para busca textual (coluna tsv criada na migração SQL).
+model BookChunk {
+  id           String                    @id @default(cuid())
+  bookId       String
+  book         Book                      @relation(fields: [bookId], references: [id], onDelete: Cascade)
+  pageIndex    Int
+  printedLabel String?
+  ordinal      Int
+  content      String
+  tsv          Unsupported("tsvector")?
+
+  @@index([bookId, pageIndex])
+}
+
+model Job {
+  id         String    @id @default(cuid())
+  type       String    // "index_book"
+  payload    Json
+  status     String    @default("fila") // fila | executando | concluido | erro
+  attempts   Int       @default(0)
+  error      String?
+  createdAt  DateTime  @default(now())
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  @@index([status, createdAt])
+}
+
+/// Modelo de ficha em PDF enviado pelo usuário (os layouts próprios vivem no código).
+model SheetTemplate {
+  id               String   @id @default(cuid())
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name             String
+  system           String   // "dnd" | "op"
+  version          String?  // versão das regras; null = não confirmada
+  versionConfirmed Boolean  @default(false)
+  sheetKind        String   // dnd_pc | dnd_monster | op_agent | op_threat
+  mode             String   // "preenchivel" | "estatico"
+  filePath         String
+  fileHash         String
+  pageCount        Int
+  pageSizes        Json     // [{w,h}]
+  detectedFields   Json     @default("[]") // campos AcroForm detectados [{name,type,page,rect}]
+  mapping          Json     @default("{}") // chave interna -> {field} ou {page,x,y,w,h,size}
+  revision         Int      @default(1)
+  validatedAt      DateTime?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId, sheetKind])
+}
+
+/// Conjunto padrão por mesa: sistema, versão, modelos e livros habilitados.
+model TablePreset {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  system     String
+  version    String
+  templates  Json     @default("{}") // sheetKind -> templateId ("builtin:..." ou id)
+  bookIds    Json     @default("[]")
+  houseRules Json     @default("{}") // {hpMethod, aiRules, variants:{}, conflicts:{tema: bookId}}
+  isDefault  Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([userId, system])
+}
+
+model Sheet {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name          String
+  system        String
+  version       String
+  kind          String
+  status        String   @default("rascunho") // rascunho | completa
+  doc           Json     // documento completo da ficha (escolhas, ajustes, habilidades)
+  sessionState  Json     @default("{}")
+  sources       Json     @default("{}") // {presetId, template:{id,revision,name}, books:[{id,title,revision,edition}]}
+  originSheetId String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId, system, kind])
+}
+
+model AiUsage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  task      String
+  provider  String
+  model     String
+  status    String   // ok | erro | cache | bloqueado
+  inputTok  Int      @default(0)
+  outputTok Int      @default(0)
+  cacheKey  String?
+  response  Json?
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([cacheKey])
+}

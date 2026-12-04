@@ -1,0 +1,35 @@
+// Fluxo 6b: serviço de IA configurado mas fora do ar (conexão recusada). O pedido e os dados ficam preservados.
+import { readFileSync } from "node:fs";
+import { BASE, browser, check, shot, fetchBytes, saveResults } from "./lib.mjs";
+
+const user = JSON.parse(readFileSync("e2e/out/user.json", "utf8"));
+const agente = readFileSync("e2e/out/sheet-agente.txt", "utf8").trim();
+const { b, ctx } = await browser();
+const page = await ctx.newPage();
+console.log("Fluxo 6b – IA configurada, serviço indisponível");
+await page.goto(`${BASE}/entrar`);
+await page.getByLabel("E-mail").fill(user.email);
+await page.getByLabel("Senha").fill(user.password);
+await page.getByRole("button", { name: "Entrar" }).click();
+await page.waitForURL(/\/fichas/);
+const api = agente.replace(BASE, "").replace("/fichas/", "/api/sheets/");
+const before = JSON.parse((await fetchBytes(ctx, api)).body.toString());
+await page.goto(agente);
+await page.getByRole("navigation", { name: "Etapas" }).getByRole("button", { name: /Sugestões da IA/ }).click();
+await page.getByLabel("Gerar a partir de uma ideia").fill("investigadora militar que perdeu o parceiro para o Sangue");
+await page.getByRole("button", { name: "Gerar proposta" }).click();
+const err = page.getByRole("alert").filter({ hasText: /Nada foi perdido/ });
+await err.waitFor({ timeout: 90000 });
+const msg = (await err.textContent()).replace(/\s+/g, " ");
+check(/indispon|conectar|serviço/i.test(msg), "Falha do serviço de IA vira mensagem clara", msg.slice(0, 200));
+check((await page.getByLabel("Gerar a partir de uma ideia").inputValue()).startsWith("investigadora"), "Pedido digitado continua no campo");
+const after = JSON.parse((await fetchBytes(ctx, api)).body.toString());
+check(JSON.stringify(after.doc) === JSON.stringify(before.doc) && JSON.stringify(after.session) === JSON.stringify(before.session), "Ficha e estado da sessão intactos após a falha");
+await page.getByRole("navigation", { name: "Etapas" }).getByRole("button", { name: /Proteção e ataques/ }).click();
+await page.getByLabel("Outros bônus de Defesa").fill("1");
+await page.waitForTimeout(2500);
+const edited = JSON.parse((await fetchBytes(ctx, api)).body.toString());
+check(edited.computed.fields.defesa.value === 18, "Edição manual continua funcionando (Defesa 18)");
+await shot(page, "18-ia-falha");
+saveResults("flow6b.json");
+await b.close();
