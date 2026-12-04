@@ -4,6 +4,23 @@ Aplicação web em português do Brasil para montar, gerar, editar, salvar e imp
 
 Stack: Next.js 15 + React 19 + TypeScript, Tailwind CSS 4, PostgreSQL 16, Prisma 6, Zod 4, pdf-lib (preenchimento e exportação de PDF), pdf.js (extração de texto), Tesseract (OCR opcional) e o SDK da Anthropic (IA opcional).
 
+## Jeito mais fácil (Windows, sem programar)
+
+Você só precisa instalar um programa, o Docker Desktop. Ele já traz o banco de dados, o OCR e tudo o mais.
+
+1. Baixe e instale o **Docker Desktop**: https://www.docker.com/products/docker-desktop/ (botão “Download for Windows”). Aceite as opções padrão. Se ele pedir para reiniciar o computador ou instalar o “WSL”, aceite.
+2. Abra o Docker Desktop e espere ele mostrar que está rodando (“Engine running”). Pode pular o login.
+3. Nesta página do GitHub, clique no botão verde **Code** e depois em **Download ZIP**. Extraia o ZIP numa pasta (botão direito → “Extrair tudo”).
+4. Dentro da pasta extraída, dê dois cliques em **iniciar.bat**. Se o Windows avisar que “protegeu o computador”, clique em “Mais informações” → “Executar assim mesmo”.
+5. Na primeira vez demora alguns minutos (ele baixa e monta tudo). Quando terminar, o site abre sozinho no navegador em http://localhost:3000.
+6. Crie sua conta na tela de entrada, ou use a conta de demonstração: `demo@fichas.local` / `demo-fichas-123`.
+
+Para desligar, dê dois cliques em **parar.bat**. Para usar de novo, abra o Docker Desktop e clique em **iniciar.bat**. Suas fichas e livros ficam guardados entre um uso e outro.
+
+Para ligar a IA (opcional): na pasta, copie `.env.example` com o nome `.env`, abra no Bloco de Notas, coloque sua chave em `ANTHROPIC_API_KEY="..."`, salve e rode o **iniciar.bat** de novo.
+
+O restante deste README é para quem quer rodar sem Docker ou mexer no código.
+
 ## Requisitos
 
 - Node.js 20 ou superior (testado com 22)
