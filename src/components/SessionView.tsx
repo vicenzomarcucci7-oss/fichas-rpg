@@ -53,8 +53,8 @@ export function SessionView({ id, doc, initial }: { id: string; doc: SheetDoc; i
   const hpLabel = op ? "PV" : "PV";
   const def = op ? c.fields["defesa"] : c.fields["ac"];
   return (
-    <div className="mx-auto max-w-5xl space-y-4 px-4 py-4">
-      <header className={`flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 ${op ? "bg-grafite-900 text-papel-100" : "bg-verde-900 text-marfim-50"}`}>
+    <div className="mx-auto max-w-5xl space-y-4 px-4 py-4" data-system={doc.system}>
+      <header className={`flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 border-b-2 border-cobre-500 ${op ? "bg-grafite-900 text-papel-100" : "bg-verde-900 text-marfim-50"}`}>
         <div className="flex-1"><SystemBadge system={doc.system} /><h1 className="font-[family-name:var(--font-display)] text-2xl font-bold">{c.title}</h1><p className="text-xs opacity-80">{c.subtitle} · Modo de sessão</p></div>
         <Link href={`/fichas/${id}`} className="btn-secondary btn-sm">Voltar ao editor</Link>
       </header>

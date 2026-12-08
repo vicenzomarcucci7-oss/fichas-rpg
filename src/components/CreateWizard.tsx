@@ -141,7 +141,7 @@ export function CreateWizard() {
   const kindTemplates = templates.filter((t) => t.sheetKind === kind);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8">
+    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8" data-system={system || undefined}>
       <h1 className="h1">Criar ficha</h1>
 
       <section className="card space-y-3" aria-labelledby="w-pedido">
@@ -165,7 +165,7 @@ export function CreateWizard() {
         <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Sistema">
           {(["dnd", "op"] as const).map((s) => (
             <button key={s} type="button" role="radio" aria-checked={system === s} onClick={() => { setSystem(s); if (kind && SHEET_KINDS[kind].system !== s) setKind(""); }}
-              className={`flex min-h-16 items-center gap-3 rounded-xl border-2 p-3 text-left ${system === s ? (s === "op" ? "border-sangue-700 bg-papel-100" : "border-verde-800 bg-marfim-100") : "border-stone-200 bg-white"}`}>
+              className={`flex min-h-16 items-center gap-3 rounded-xl border-2 p-3 text-left ${system === s ? (s === "op" ? "border-sangue-700 bg-marfim-100" : "border-cobre-500 bg-marfim-100") : "border-stone-200 bg-superficie"}`}>
               {s === "dnd" ? <IconD20 className="h-8 w-8 text-verde-800" /> : <IconEye className="h-8 w-8 text-sangue-700" />}
               <span><strong className="block">{s === "dnd" ? "Dungeons & Dragons" : "Ordem Paranormal RPG"}</strong><span className="text-xs text-stone-600">{s === "dnd" ? "Personagens, monstros e chefes" : "Agentes e ameaças"}</span></span>
             </button>
@@ -178,7 +178,7 @@ export function CreateWizard() {
           <h2 id="w-tipo" className="h2 text-lg">2. {intentQuestion ? `Para jogar ou para enfrentar?` : "Tipo de ficha"}</h2>
           <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Tipo de ficha">
             {(Object.keys(SHEET_KINDS) as SheetKind[]).filter((k) => SHEET_KINDS[k].system === system).map((k) => (
-              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={`rounded-xl border-2 p-3 text-left ${kind === k ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-white"}`}>
+              <button key={k} type="button" role="radio" aria-checked={kind === k} onClick={() => setKind(k)} className={`rounded-xl border-2 p-3 text-left ${kind === k ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-superficie"}`}>
                 <strong className="block">{SHEET_KINDS[k].label}</strong>
                 <span className="text-xs text-stone-600">{KIND_HELP[k]}</span>
               </button>
@@ -191,10 +191,10 @@ export function CreateWizard() {
         <section className="card space-y-4" aria-labelledby="w-modo">
           <h2 id="w-modo" className="h2 text-lg">3. Como criar</h2>
           <div className="grid gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Modo de criação">
-            <button type="button" role="radio" aria-checked={mode === "passo"} onClick={() => setMode("passo")} className={`rounded-xl border-2 p-3 text-left ${mode === "passo" ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-white"}`}>
+            <button type="button" role="radio" aria-checked={mode === "passo"} onClick={() => setMode("passo")} className={`rounded-xl border-2 p-3 text-left ${mode === "passo" ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-superficie"}`}>
               <strong className="block">Montar passo a passo</strong><span className="text-xs text-stone-600">Funciona sem IA. Você escolhe tudo e vê a prévia ao vivo.</span>
             </button>
-            <button type="button" role="radio" aria-checked={mode === "ideia"} onClick={() => setMode("ideia")} className={`rounded-xl border-2 p-3 text-left ${mode === "ideia" ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-white"}`}>
+            <button type="button" role="radio" aria-checked={mode === "ideia"} onClick={() => setMode("ideia")} className={`rounded-xl border-2 p-3 text-left ${mode === "ideia" ? "border-cobre-500 bg-marfim-100" : "border-stone-200 bg-superficie"}`}>
               <strong className="flex items-center gap-1"><IconSpark className="h-4 w-4" /> Gerar a partir de uma ideia</strong><span className="text-xs text-stone-600">Personagem original, fictício ou pessoa real (vira representação fictícia).</span>
             </button>
           </div>

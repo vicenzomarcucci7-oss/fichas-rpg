@@ -1,0 +1,7 @@
+Fontes incluídas neste projeto (subconjunto latino, baixadas do Google Fonts):
+
+- Cinzel (cinzel.woff2) – Natanael Gama – SIL Open Font License 1.1
+- Source Sans 3 (source-sans-3.woff2) – Adobe – SIL Open Font License 1.1
+- Special Elite (special-elite.woff2) – Astigmatic – Apache License 2.0
+
+Textos das licenças: https://openfontlicense.org e https://www.apache.org/licenses/LICENSE-2.0

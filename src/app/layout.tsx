@@ -13,15 +13,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR">
       <body className="min-h-screen">
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-2">Pular para o conteúdo</a>
-        <header className="bg-verde-950 text-marfim-100 print:hidden">
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-superficie focus:p-2">Pular para o conteúdo</a>
+        <header className="border-b-2 border-cobre-500 bg-verde-950 text-barra-texto print:hidden">
           <nav aria-label="Principal" className="mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-3 py-2">
-            <Link href="/" className="mr-3 flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-bold text-marfim-50">
+            <Link href="/" className="mr-3 flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-bold text-barra-texto">
               <IconD20 className="h-6 w-6 text-cobre-400" /> Fichas RPG
             </Link>
-            <Link className="btn-ghost btn-sm text-marfim-100 hover:bg-verde-800" href="/criar">Criar ficha</Link>
-            <Link className="btn-ghost btn-sm text-marfim-100 hover:bg-verde-800" href="/fichas">Minhas fichas</Link>
-            <Link className="btn-ghost btn-sm text-marfim-100 hover:bg-verde-800" href="/biblioteca">Livros e modelos</Link>
+            <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/criar">Criar ficha</Link>
+            <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/fichas">Minhas fichas</Link>
+            <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/biblioteca">Livros e modelos</Link>
             <span className="ml-auto flex items-center gap-2 text-sm">
               {user ? (
                 <>
@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   <LogoutButton />
                 </>
               ) : (
-                <Link className="btn-ghost btn-sm text-marfim-100 hover:bg-verde-800" href="/entrar">Entrar</Link>
+                <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/entrar">Entrar</Link>
               )}
             </span>
           </nav>

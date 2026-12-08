@@ -167,8 +167,8 @@ export function SheetEditor({ init }: { init: EditorInit }) {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-4">
-      <header className={`mb-4 flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 ${op ? "bg-grafite-900 text-papel-100" : "bg-verde-900 text-marfim-50"}`}>
+    <div className="mx-auto max-w-7xl px-4 py-4" data-system={doc.system}>
+      <header className={`mb-4 flex flex-wrap items-center gap-3 rounded-xl px-4 py-3 border-b-2 border-cobre-500 ${op ? "bg-grafite-900 text-papel-100" : "bg-verde-900 text-marfim-50"}`}>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2"><SystemBadge system={doc.system} /><span className="text-xs opacity-80">{SHEET_KINDS[doc.kind].label} · {RULE_VERSIONS[doc.version].label}</span></div>
           <h1 className="truncate font-[family-name:var(--font-display)] text-2xl font-bold">{doc.name || "Sem nome"}</h1>
@@ -196,7 +196,7 @@ export function SheetEditor({ init }: { init: EditorInit }) {
             {steps.map((s, i) => (
               <li key={s.id} className="shrink-0">
                 <button type="button" onClick={() => setStep(s.id)} aria-current={step === s.id ? "step" : undefined}
-                  className={`flex min-h-11 w-max items-center gap-2 whitespace-nowrap rounded-lg px-3 text-left text-sm lg:w-full lg:whitespace-normal ${step === s.id ? (op ? "bg-sangue-700 text-white" : "bg-verde-800 text-white") : "bg-white hover:bg-marfim-100"}`}>
+                  className={`flex min-h-11 w-max items-center gap-2 whitespace-nowrap rounded-lg px-3 text-left text-sm lg:w-full lg:whitespace-normal ${step === s.id ? (op ? "bg-sangue-700 text-white" : "bg-verde-900 text-marfim-50 shadow-[inset_3px_0_0_var(--color-cobre-500)]") : "bg-superficie hover:bg-marfim-100"}`}>
                   <span className="tabular-nums opacity-70">{i + 1}.</span> {s.label}
                   {pendingSteps.has(s.id) && <span className="ml-auto h-2 w-2 rounded-full bg-amber-500" aria-label="tem pendência" />}
                 </button>

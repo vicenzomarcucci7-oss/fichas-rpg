@@ -108,7 +108,7 @@ export function AiPanel({ sheetId, doc, setDoc, autoIdea, onAutoDone, proposal, 
           {proposal.features.length > 0 && (
             <fieldset className="space-y-2"><legend className="text-sm font-semibold">Habilidades sugeridas</legend>
               {proposal.features.map((f) => (
-                <label key={f.id} className="block rounded border border-sky-200 bg-white p-2 text-sm">
+                <label key={f.id} className="block rounded border border-sky-200 bg-superficie p-2 text-sm">
                   {proposal.task !== "review" && <input type="checkbox" className="mr-2 h-5 w-5 align-middle" checked={accept.includes(f.id)} onChange={(e) => setAccept(e.target.checked ? [...accept, f.id] : accept.filter((x) => x !== f.id))} />}
                   <strong>{f.name}</strong> {f.homebrew && <span className="badge bg-purple-100 text-purple-900">Homebrew</span>}
                   <span className="block text-stone-700">{f.text}</span>

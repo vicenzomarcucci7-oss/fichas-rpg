@@ -31,7 +31,7 @@ export function FeaturesEditor({ doc, upd, onReview, reviewing }: { doc: SheetDo
           )}
           <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-5 w-5" checked={f.homebrew} onChange={(e) => setF(i, { homebrew: e.target.checked, origin: e.target.checked ? "homebrew" : f.origin === "homebrew" ? "manual" : f.origin })} /> É homebrew (regra criada, sem fonte nos livros)</label>
           {f.homebrew && (
-            <div className="grid gap-2 rounded bg-white p-2 sm:grid-cols-2">
+            <div className="grid gap-2 rounded bg-superficie p-2 sm:grid-cols-2">
               <p className="text-xs text-purple-900 sm:col-span-2">Homebrew deve informar efeito, custo, duração, limites e recuperação.</p>
               {(["cost", "duration", "limits", "recovery"] as const).map((k) => (
                 <div key={k}><label className="label text-xs" htmlFor={`f${k}-${f.id}`}>{{ cost: "Custo", duration: "Duração", limits: "Limites", recovery: "Recuperação" }[k]}</label><input id={`f${k}-${f.id}`} className="input" value={f[k] ?? ""} onChange={(e) => setF(i, { [k]: e.target.value || undefined })} /></div>

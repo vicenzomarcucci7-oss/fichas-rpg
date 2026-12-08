@@ -20,7 +20,7 @@ export function Preview({ doc, c, upd, onGoStep }: { doc: SheetDoc; c: Computed;
   const keys = MAIN[doc.kind].filter((k) => c.fields[k]);
   const extra = Object.keys(c.fields).filter((k) => !keys.includes(k) && !k.startsWith("skill.") && !k.startsWith("save.") && !k.startsWith("attr."));
   return (
-    <div className={`space-y-4 rounded-xl border-2 p-4 ${op ? "border-grafite-800 bg-papel-100" : "border-verde-800 bg-marfim-100"}`} aria-label="Prévia da ficha">
+    <div className={`space-y-4 rounded-xl border-2 p-4 ${op ? "border-sangue-700 bg-marfim-100" : "border-cobre-500 bg-marfim-100"}`} aria-label="Prévia da ficha">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-stone-900" data-testid="preview-title">{c.title}</h2>
@@ -61,13 +61,13 @@ export function Preview({ doc, c, upd, onGoStep }: { doc: SheetDoc; c: Computed;
       )}
 
       {c.saves.length > 0 && (
-        <details className="rounded-lg bg-white/70 p-2" open>
+        <details className="rounded-lg bg-superficie/70 p-2" open>
           <summary className="cursor-pointer text-sm font-bold">Testes de resistência</summary>
           <ul className="mt-1 grid grid-cols-2 gap-x-4 text-sm sm:grid-cols-3">{c.saves.map((s) => <li key={s.key}><button type="button" className="underline-offset-2 hover:underline" onClick={() => setOpen(c.fields[`save.${s.key}`])}>{s.grade ? "● " : "○ "}{s.label} <strong className="tabular-nums">{s.display}</strong></button></li>)}</ul>
         </details>
       )}
       {c.skills.length > 0 && (
-        <details className="rounded-lg bg-white/70 p-2" open>
+        <details className="rounded-lg bg-superficie/70 p-2" open>
           <summary className="cursor-pointer text-sm font-bold">Perícias</summary>
           <ul className="mt-1 grid grid-cols-1 gap-x-4 text-sm sm:grid-cols-2">{c.skills.map((s) => (
             <li key={s.key}><button type="button" className="text-left underline-offset-2 hover:underline" onClick={() => c.fields[`skill.${s.key}`] && setOpen(c.fields[`skill.${s.key}`])}>
@@ -78,7 +78,7 @@ export function Preview({ doc, c, upd, onGoStep }: { doc: SheetDoc; c: Computed;
       )}
 
       {c.attacks.length > 0 && (
-        <div className="rounded-lg bg-white/70 p-2">
+        <div className="rounded-lg bg-superficie/70 p-2">
           <h3 className="text-sm font-bold">Ataques</h3>
           <table className="mt-1 w-full text-sm"><thead><tr className="text-left text-xs text-stone-600"><th>Nome</th><th>Acerto</th><th>Dano</th><th className="hidden sm:table-cell">Notas</th></tr></thead>
             <tbody>{c.attacks.map((a, i) => <tr key={i} className="border-t border-stone-200"><td className="py-1 font-semibold">{a.name}</td><td className="tabular-nums">{a.hit}</td><td>{a.damage}</td><td className="hidden text-xs sm:table-cell">{a.notes}</td></tr>)}</tbody></table>
@@ -86,7 +86,7 @@ export function Preview({ doc, c, upd, onGoStep }: { doc: SheetDoc; c: Computed;
       )}
 
       {c.spellcasting && (
-        <div className="rounded-lg bg-white/70 p-2 text-sm">
+        <div className="rounded-lg bg-superficie/70 p-2 text-sm">
           <h3 className="font-bold">Conjuração ({c.spellcasting.ability})</h3>
           <div className="mt-1 flex flex-wrap gap-3">
             <button type="button" className="underline" onClick={() => setOpen(c.spellcasting!.dc)}>CD {c.spellcasting.dc.display}</button>
@@ -100,18 +100,18 @@ export function Preview({ doc, c, upd, onGoStep }: { doc: SheetDoc; c: Computed;
       )}
 
       {c.resources.length > 0 && (
-        <div className="rounded-lg bg-white/70 p-2 text-sm"><h3 className="font-bold">Recursos</h3>
+        <div className="rounded-lg bg-superficie/70 p-2 text-sm"><h3 className="font-bold">Recursos</h3>
           <ul>{c.resources.map((r) => <li key={r.id}>{r.label}: <strong>{r.max}</strong> <span className="text-xs text-stone-600">({r.recovery})</span></li>)}</ul></div>
       )}
 
       {c.info.length > 0 && <dl className="grid grid-cols-1 gap-x-4 text-sm sm:grid-cols-2">{c.info.map((i, n) => <div key={n}><dt className="inline font-semibold">{i.label}: </dt><dd className="inline">{i.value}</dd></div>)}</dl>}
 
       {extra.length > 0 && (
-        <div className="flex flex-wrap gap-2 text-xs">{extra.map((k) => <button type="button" key={k} className="rounded-full border border-stone-300 bg-white px-2 py-1" onClick={() => setOpen(c.fields[k])}>{c.fields[k].label}: <strong>{c.fields[k].display}</strong></button>)}</div>
+        <div className="flex flex-wrap gap-2 text-xs">{extra.map((k) => <button type="button" key={k} className="rounded-full border border-stone-300 bg-superficie px-2 py-1" onClick={() => setOpen(c.fields[k])}>{c.fields[k].label}: <strong>{c.fields[k].display}</strong></button>)}</div>
       )}
 
       {c.features.length > 0 && (
-        <div className="space-y-1 rounded-lg bg-white/70 p-2 text-sm">
+        <div className="space-y-1 rounded-lg bg-superficie/70 p-2 text-sm">
           <h3 className="font-bold">Habilidades, ações e traços</h3>
           {c.features.map((f) => (
             <div key={f.id}><strong>{f.name}</strong>{f.homebrew && <span className="badge ml-1 bg-purple-100 text-purple-900">Homebrew{f.approvedAsHouseRule ? " aprovado" : ""}</span>}{f.origin === "ia" && <span className="badge ml-1 bg-sky-100 text-sky-900">Sugestão da IA</span>}

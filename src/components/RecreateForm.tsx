@@ -35,7 +35,7 @@ export function RecreateForm({ id, doc }: { id: string; doc: SheetDoc }) {
   }
 
   return (
-    <form onSubmit={submit} className="card mx-auto max-w-3xl space-y-4">
+    <form onSubmit={submit} className="card mx-auto max-w-3xl space-y-4" data-system={SHEET_KINDS[kind].system}>
       <p className="text-sm text-stone-700">Cria uma ficha nova e independente. A original <strong>“{doc.name}”</strong> não muda. Nível, NEX, VD ou ND são definidos por você — não há conversão numérica automática.</p>
       <div className="grid gap-3 sm:grid-cols-2">
         <div><label className="label" htmlFor="r-kind">Novo tipo de ficha</label>

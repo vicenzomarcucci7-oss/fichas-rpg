@@ -80,7 +80,7 @@ export function SourcesPanel({ sheetId, doc, upd, sources, onSources }: { sheetI
       {hits && hits.length === 0 && <p className="text-sm text-stone-600">Nenhum trecho encontrado. Nada será inventado: sem fonte, a regra fica como pendência ou regra da casa.</p>}
       {hits && hits.length > 0 && (
         <ul className="space-y-2">{hits.map((h) => (
-          <li key={h.chunkId} className="rounded-lg border border-stone-200 bg-white p-2 text-sm">
+          <li key={h.chunkId} className="rounded-lg border border-stone-200 bg-superficie p-2 text-sm">
             <p className="font-semibold">{h.bookTitle} <span className="text-xs font-normal text-stone-600">· página do arquivo {h.pageIndex} · {h.printedLabel ? `impressa ${h.printedLabel}` : "numeração impressa não identificada"}</span></p>
             <p className="text-stone-700"><Highlight text={h.snippet} /></p>
             <div className="mt-1 flex flex-wrap gap-2">

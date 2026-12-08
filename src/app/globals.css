@@ -1,51 +1,157 @@
 @import "tailwindcss";
 
+/*
+  Visual "uma cara para cada sistema":
+  - D&D (padrão): pergaminho, tinta sépia, ouro velho e vermelho-sangue; títulos em Cinzel.
+  - Ordem Paranormal: dossiê preto, vermelho vivo e texto cor de osso; títulos em Special Elite.
+  O tema de OP liga sozinho quando a página mostra uma ficha de OP (atributo data-system="op").
+  Os nomes antigos (verde, marfim, cobre…) foram mantidos e agora apontam para as cores novas.
+*/
+
+@font-face { font-family: "Cinzel"; src: url("/fonts/cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("/fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Special Elite"; src: url("/fonts/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+
 @theme {
-  --color-verde-950: #0d1a14;
-  --color-verde-900: #13271d;
-  --color-verde-800: #1f3b2d;
-  --color-verde-700: #2c5240;
-  --color-marfim-50: #fbf8f1;
-  --color-marfim-100: #f6f0e1;
-  --color-marfim-200: #ebe0c6;
-  --color-cobre-400: #d08c4f;
-  --color-cobre-500: #b87333;
-  --color-cobre-600: #96592a;
-  --color-grafite-950: #121212;
-  --color-grafite-900: #1c1c1c;
-  --color-grafite-800: #2b2b2b;
-  --color-grafite-600: #4a4a4a;
-  --color-papel-100: #ecebe6;
-  --color-papel-200: #dedbd2;
-  --color-sangue-600: #8f1d1d;
-  --color-sangue-700: #7a1212;
-  --color-sangue-800: #5c0d0d;
-  --font-display: "Georgia", "Times New Roman", serif;
+  /* tinta e barras escuras */
+  --color-verde-950: #1f160d;
+  --color-verde-900: #2a1f14;
+  --color-verde-800: #3d2c1b;
+  --color-verde-700: #5a4128;
+  /* pergaminho */
+  --color-marfim-50: #f3ead7;
+  --color-marfim-100: #ebdfc4;
+  --color-marfim-200: #d8c9a8;
+  /* ouro velho (destaque, foco) */
+  --color-cobre-400: #e2c27f;
+  --color-cobre-500: #a77b2c;
+  --color-cobre-600: #7d5a1c;
+  /* dossiê de Ordem Paranormal */
+  --color-grafite-950: #000000;
+  --color-grafite-900: #111113;
+  --color-grafite-800: #2c2c30;
+  --color-grafite-600: #4a4a50;
+  --color-papel-100: #e8e4dc;
+  --color-papel-200: #c9c4ba;
+  /* vermelho */
+  --color-sangue-600: #b52525;
+  --color-sangue-700: #8f1d1d;
+  --color-sangue-800: #5c1111;
+  /* superfícies e texto */
+  --color-superficie: #fffcf4;
+  --color-tinta: #2a1f14;
+  --color-acento-texto: #1f160b;
+  /* barra do topo */
+  --color-barra-texto: #f3ead7;
+  --color-barra-hover: #3d2c1b;
+  /* tons neutros aquecidos para combinar com o pergaminho */
+  --color-stone-50: #faf5ea;
+  --color-stone-100: #f1e8d4;
+  --color-stone-200: #e3d6ba;
+  --color-stone-300: #d2c19c;
+  --color-stone-400: #a99572;
+  --color-stone-500: #85725a;
+  --color-stone-600: #6b5a45;
+  --color-stone-700: #54452f;
+  --color-stone-800: #3d3022;
+  --color-stone-900: #2a1f14;
+
+  --font-sans: "Source Sans 3", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Cinzel", "Georgia", "Times New Roman", serif;
+}
+
+/* Tema de Ordem Paranormal: escuro, vermelho e osso */
+:root:has([data-system="op"]) {
+  color-scheme: dark;
+  --color-verde-950: #000000;
+  --color-verde-900: #e8e4dc;
+  --color-verde-800: #c9c4ba;
+  --color-verde-700: #9a958c;
+  --color-marfim-50: #0e0e0f;
+  --color-marfim-100: #1d1d20;
+  --color-marfim-200: #3a3a40;
+  --color-cobre-400: #ff6b6b;
+  --color-cobre-500: #d22b2b;
+  --color-cobre-600: #ff8a80;
+  --color-grafite-900: #000000;
+  --color-grafite-800: #3a3a40;
+  --color-sangue-600: #ff5c5c;
+  --color-sangue-700: #d22b2b;
+  --color-sangue-800: #8f1d1d;
+  --color-superficie: #18181b;
+  --color-tinta: #e8e4dc;
+  --color-acento-texto: #ffffff;
+  --color-barra-texto: #e8e4dc;
+  --color-barra-hover: #26262a;
+
+  --color-stone-50: #141416;
+  --color-stone-100: #1d1d20;
+  --color-stone-200: #2c2c30;
+  --color-stone-300: #3a3a40;
+  --color-stone-400: #6b6b73;
+  --color-stone-500: #8f8b84;
+  --color-stone-600: #a8a39a;
+  --color-stone-700: #c4bfb5;
+  --color-stone-800: #d9d4ca;
+  --color-stone-900: #e8e4dc;
+  /* avisos em versão escura */
+  --color-amber-50: #261d10;
+  --color-amber-100: #33260f;
+  --color-amber-200: #4a3515;
+  --color-amber-300: #6d5326;
+  --color-amber-400: #9a7530;
+  --color-amber-500: #e0a93e;
+  --color-amber-800: #ecc985;
+  --color-amber-900: #f2d9a6;
+  --color-amber-950: #f7e7c4;
+  --color-red-50: #2a1212;
+  --color-red-100: #3a1616;
+  --color-red-300: #6e2222;
+  --color-red-700: #ff8a80;
+  --color-red-800: #f5a3a3;
+  --color-red-900: #f8c1c1;
+  --color-sky-50: #0f1d26;
+  --color-sky-100: #132634;
+  --color-sky-200: #1d3a4d;
+  --color-sky-300: #2a5470;
+  --color-sky-600: #5ab0e0;
+  --color-sky-900: #c4e5f7;
+  --color-emerald-50: #0f241b;
+  --color-emerald-100: #133024;
+  --color-emerald-300: #24573f;
+  --color-emerald-800: #8fd4b0;
+  --color-emerald-900: #b5ebcd;
+  --color-purple-50: #22142c;
+  --color-purple-100: #2e1a3a;
+  --color-purple-300: #5a3473;
+  --color-purple-900: #dcc0f0;
+
+  --font-display: "Special Elite", "Courier New", monospace;
 }
 
 :root { color-scheme: light; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--color-marfim-50); color: #1d241f; font-family: ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif; }
+body { background: var(--color-marfim-50); color: var(--color-tinta); font-family: var(--font-sans); transition: background-color .2s; }
 
 /* Foco sempre visível para navegação por teclado */
 :focus-visible { outline: 3px solid var(--color-cobre-500); outline-offset: 2px; border-radius: 4px; }
 
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-11 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed; }
-@utility btn-primary { @apply btn bg-verde-800 text-marfim-50 hover:bg-verde-700; }
-@utility btn-op { @apply btn bg-sangue-700 text-papel-100 hover:bg-sangue-600; }
-@utility btn-secondary { @apply btn border border-verde-800/30 bg-white text-verde-900 hover:bg-marfim-100; }
+/* Botões respondem ao mouse: sobem 1px ao passar e afundam ao clicar (sem movimento para quem pede menos animação) */
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-11 text-sm font-semibold transition duration-150 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0; }
+@utility btn-primary { @apply btn bg-cobre-500 text-acento-texto hover:bg-cobre-400; }
+@utility btn-op { @apply btn bg-sangue-700 text-white hover:bg-sangue-600; }
+@utility btn-secondary { @apply btn border border-stone-400 bg-superficie text-verde-900 hover:border-cobre-500 hover:bg-marfim-100; }
 @utility btn-ghost { @apply btn text-verde-900 hover:bg-marfim-100; }
-@utility btn-danger { @apply btn border border-red-300 bg-white text-red-800 hover:bg-red-50; }
+@utility btn-danger { @apply btn border border-red-300 bg-superficie text-red-800 hover:bg-red-50; }
 @utility btn-sm { @apply min-h-9 px-3 text-xs; }
-@utility input { @apply block w-full rounded-lg border border-stone-300 bg-white px-3 min-h-11 text-base text-stone-900 placeholder:text-stone-400 focus:border-cobre-500; }
+@utility input { @apply block w-full rounded-lg border border-stone-300 bg-superficie px-3 min-h-11 text-base text-stone-900 placeholder:text-stone-400 focus:border-cobre-500; }
 textarea.input { @apply py-2; }
 @utility label { @apply mb-1 block text-sm font-semibold text-stone-800; }
 @utility hint { @apply mt-1 text-xs text-stone-600; }
-@utility card { @apply rounded-xl border border-stone-200 bg-white p-4 shadow-sm; }
+@utility card { @apply rounded-xl border border-stone-200 bg-superficie p-4 shadow-sm; }
 @utility badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold; }
 @utility h1 { @apply font-[family-name:var(--font-display)] text-3xl font-bold text-verde-900; }
 @utility h2 { @apply font-[family-name:var(--font-display)] text-xl font-bold text-verde-900; }
-@utility stat { @apply rounded-lg border border-stone-300 bg-white p-2 text-center; }
-@utility stat-value { @apply text-2xl font-bold tabular-nums text-stone-900; }
+@utility stat { @apply rounded-lg border border-stone-300 bg-superficie p-2 text-center; }
+@utility stat-value { @apply font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-stone-900; }
 @utility stat-label { @apply text-[11px] font-semibold uppercase tracking-wide text-stone-600; }
-

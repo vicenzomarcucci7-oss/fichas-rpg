@@ -187,7 +187,7 @@ function StaticMapper({ tpl, keys, mapping, setEntry, selected, setSelected, pag
           <canvas ref={canvas} className="absolute inset-0" aria-label={`Página ${page} do modelo`} />
           {Object.entries(mapping).filter(([, e]) => (e.page ?? 1) === page && e.x !== undefined).map(([k, e]) => (
             <div key={k} title={keys.find((x) => x.key === k)?.label} className={`absolute border-2 ${k === selected ? "border-cobre-500 bg-cobre-400/25" : "border-sky-600 bg-sky-400/15"}`} style={{ left: e.x! * scale, top: e.y! * scale, width: (e.w ?? 80) * scale, height: (e.h ?? 12) * scale }}>
-              <span className="pointer-events-none absolute -top-4 left-0 whitespace-nowrap bg-white/90 px-0.5 text-[10px]">{keys.find((x) => x.key === k)?.label}</span>
+              <span className="pointer-events-none absolute -top-4 left-0 whitespace-nowrap bg-superficie/90 px-0.5 text-[10px]">{keys.find((x) => x.key === k)?.label}</span>
             </div>
           ))}
           {drag && <div className="absolute border-2 border-dashed border-cobre-600" style={{ left: Math.min(drag.x0, drag.x1) * scale, top: Math.min(drag.y0, drag.y1) * scale, width: Math.abs(drag.x1 - drag.x0) * scale, height: Math.abs(drag.y1 - drag.y0) * scale }} />}
