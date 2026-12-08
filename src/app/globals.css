@@ -1,11 +1,12 @@
 @import "tailwindcss";
 
 /*
-  Visual "uma cara para cada sistema":
-  - D&D (padrão): pergaminho, tinta sépia, ouro velho e vermelho-sangue; títulos em Cinzel.
-  - Ordem Paranormal: dossiê preto, vermelho vivo e texto cor de osso; títulos em Special Elite.
-  O tema de OP liga sozinho quando a página mostra uma ficha de OP (atributo data-system="op").
-  Os nomes antigos (verde, marfim, cobre…) foram mantidos e agora apontam para as cores novas.
+  Visual preto e vermelho para todo o site (D&D e Ordem Paranormal).
+  Contraste pensado para leitura: texto principal claro sobre preto, textos secundários
+  ainda claros o bastante para ler sem esforço.
+  O que muda por sistema é só a fonte dos títulos: Cinzel em D&D, Special Elite em OP
+  (atributo data-system="op" nas telas de ficha, criação e recriação).
+  Os nomes antigos (verde, marfim, cobre…) foram mantidos e apontam para estas cores.
 */
 
 @font-face { font-family: "Cinzel"; src: url("/fonts/cinzel.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
@@ -13,145 +14,110 @@
 @font-face { font-family: "Special Elite"; src: url("/fonts/special-elite.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 
 @theme {
-  /* tinta e barras escuras */
-  --color-verde-950: #1f160d;
-  --color-verde-900: #2a1f14;
-  --color-verde-800: #3d2c1b;
-  --color-verde-700: #5a4128;
-  /* pergaminho */
-  --color-marfim-50: #f3ead7;
-  --color-marfim-100: #ebdfc4;
-  --color-marfim-200: #d8c9a8;
-  /* ouro velho (destaque, foco) */
-  --color-cobre-400: #e2c27f;
-  --color-cobre-500: #a77b2c;
-  --color-cobre-600: #7d5a1c;
-  /* dossiê de Ordem Paranormal */
+  /* barras e títulos */
+  --color-verde-950: #000000;
+  --color-verde-900: #f2eee8;
+  --color-verde-800: #d9d4cc;
+  --color-verde-700: #b3ada4;
+  /* fundos */
+  --color-marfim-50: #0d0d0e;
+  --color-marfim-100: #1f1f23;
+  --color-marfim-200: #3a3a40;
+  /* vermelho de destaque (botões, foco, bordas ativas) */
+  --color-cobre-400: #ff6b6b;
+  --color-cobre-500: #d22b2b;
+  --color-cobre-600: #ff8a80;
+  /* preto e cor de osso */
   --color-grafite-950: #000000;
-  --color-grafite-900: #111113;
-  --color-grafite-800: #2c2c30;
-  --color-grafite-600: #4a4a50;
-  --color-papel-100: #e8e4dc;
-  --color-papel-200: #c9c4ba;
+  --color-grafite-900: #000000;
+  --color-grafite-800: #3a3a40;
+  --color-grafite-600: #5a5a62;
+  --color-papel-100: #f2eee8;
+  --color-papel-200: #d4cfc6;
   /* vermelho */
-  --color-sangue-600: #b52525;
-  --color-sangue-700: #8f1d1d;
-  --color-sangue-800: #5c1111;
+  --color-sangue-600: #ff5c5c;
+  --color-sangue-700: #d22b2b;
+  --color-sangue-800: #8f1d1d;
   /* superfícies e texto */
-  --color-superficie: #fffcf4;
-  --color-tinta: #2a1f14;
-  --color-acento-texto: #1f160b;
-  /* barra do topo */
-  --color-barra-texto: #f3ead7;
-  --color-barra-hover: #3d2c1b;
-  /* tons neutros aquecidos para combinar com o pergaminho */
-  --color-stone-50: #faf5ea;
-  --color-stone-100: #f1e8d4;
-  --color-stone-200: #e3d6ba;
-  --color-stone-300: #d2c19c;
-  --color-stone-400: #a99572;
-  --color-stone-500: #85725a;
-  --color-stone-600: #6b5a45;
-  --color-stone-700: #54452f;
-  --color-stone-800: #3d3022;
-  --color-stone-900: #2a1f14;
+  --color-superficie: #17171a;
+  --color-tinta: #f2eee8;
+  --color-acento-texto: #ffffff;
+  --color-barra-texto: #f2eee8;
+  --color-barra-hover: #26262a;
+
+  /* tons neutros (escala invertida: números baixos escuros, altos claros) */
+  --color-stone-50: #141416;
+  --color-stone-100: #1f1f23;
+  --color-stone-200: #2e2e33;
+  --color-stone-300: #45454c;
+  --color-stone-400: #8a8a92;
+  --color-stone-500: #a9a49b;
+  --color-stone-600: #bdb8af;
+  --color-stone-700: #d4cfc6;
+  --color-stone-800: #e3dfd7;
+  --color-stone-900: #f2eee8;
+  /* avisos em versão escura, com texto claro */
+  --color-amber-50: #261d10;
+  --color-amber-100: #33260f;
+  --color-amber-200: #4a3515;
+  --color-amber-300: #7a5c26;
+  --color-amber-400: #b08532;
+  --color-amber-500: #f0b43f;
+  --color-amber-800: #f2d08f;
+  --color-amber-900: #f5dcac;
+  --color-amber-950: #f9e9c8;
+  --color-red-50: #2a1212;
+  --color-red-100: #3a1616;
+  --color-red-300: #8a2a2a;
+  --color-red-700: #ff8a80;
+  --color-red-800: #ffa8a0;
+  --color-red-900: #ffc4be;
+  --color-sky-50: #0f1d26;
+  --color-sky-100: #132634;
+  --color-sky-200: #24465c;
+  --color-sky-300: #33647f;
+  --color-sky-600: #6cbde8;
+  --color-sky-900: #cfe9f8;
+  --color-emerald-50: #0f241b;
+  --color-emerald-100: #133024;
+  --color-emerald-300: #2b6a4c;
+  --color-emerald-800: #9fdcbb;
+  --color-emerald-900: #c2f0d6;
+  --color-purple-50: #22142c;
+  --color-purple-100: #2e1a3a;
+  --color-purple-300: #6a3d87;
+  --color-purple-900: #e3cdf3;
 
   --font-sans: "Source Sans 3", ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
   --font-display: "Cinzel", "Georgia", "Times New Roman", serif;
 }
 
-/* Tema de Ordem Paranormal: escuro, vermelho e osso */
-:root:has([data-system="op"]) {
-  color-scheme: dark;
-  --color-verde-950: #000000;
-  --color-verde-900: #e8e4dc;
-  --color-verde-800: #c9c4ba;
-  --color-verde-700: #9a958c;
-  --color-marfim-50: #0e0e0f;
-  --color-marfim-100: #1d1d20;
-  --color-marfim-200: #3a3a40;
-  --color-cobre-400: #ff6b6b;
-  --color-cobre-500: #d22b2b;
-  --color-cobre-600: #ff8a80;
-  --color-grafite-900: #000000;
-  --color-grafite-800: #3a3a40;
-  --color-sangue-600: #ff5c5c;
-  --color-sangue-700: #d22b2b;
-  --color-sangue-800: #8f1d1d;
-  --color-superficie: #18181b;
-  --color-tinta: #e8e4dc;
-  --color-acento-texto: #ffffff;
-  --color-barra-texto: #e8e4dc;
-  --color-barra-hover: #26262a;
+/* Ordem Paranormal: mesma cor, títulos em máquina de escrever */
+:root:has([data-system="op"]) { --font-display: "Special Elite", "Courier New", monospace; }
 
-  --color-stone-50: #141416;
-  --color-stone-100: #1d1d20;
-  --color-stone-200: #2c2c30;
-  --color-stone-300: #3a3a40;
-  --color-stone-400: #6b6b73;
-  --color-stone-500: #8f8b84;
-  --color-stone-600: #a8a39a;
-  --color-stone-700: #c4bfb5;
-  --color-stone-800: #d9d4ca;
-  --color-stone-900: #e8e4dc;
-  /* avisos em versão escura */
-  --color-amber-50: #261d10;
-  --color-amber-100: #33260f;
-  --color-amber-200: #4a3515;
-  --color-amber-300: #6d5326;
-  --color-amber-400: #9a7530;
-  --color-amber-500: #e0a93e;
-  --color-amber-800: #ecc985;
-  --color-amber-900: #f2d9a6;
-  --color-amber-950: #f7e7c4;
-  --color-red-50: #2a1212;
-  --color-red-100: #3a1616;
-  --color-red-300: #6e2222;
-  --color-red-700: #ff8a80;
-  --color-red-800: #f5a3a3;
-  --color-red-900: #f8c1c1;
-  --color-sky-50: #0f1d26;
-  --color-sky-100: #132634;
-  --color-sky-200: #1d3a4d;
-  --color-sky-300: #2a5470;
-  --color-sky-600: #5ab0e0;
-  --color-sky-900: #c4e5f7;
-  --color-emerald-50: #0f241b;
-  --color-emerald-100: #133024;
-  --color-emerald-300: #24573f;
-  --color-emerald-800: #8fd4b0;
-  --color-emerald-900: #b5ebcd;
-  --color-purple-50: #22142c;
-  --color-purple-100: #2e1a3a;
-  --color-purple-300: #5a3473;
-  --color-purple-900: #dcc0f0;
-
-  --font-display: "Special Elite", "Courier New", monospace;
-}
-
-:root { color-scheme: light; }
+:root { color-scheme: dark; }
 html { -webkit-text-size-adjust: 100%; }
-body { background: var(--color-marfim-50); color: var(--color-tinta); font-family: var(--font-sans); transition: background-color .2s; }
+body { background: var(--color-marfim-50); color: var(--color-tinta); font-family: var(--font-sans); font-size: 1.0625rem; }
 
 /* Foco sempre visível para navegação por teclado */
-:focus-visible { outline: 3px solid var(--color-cobre-500); outline-offset: 2px; border-radius: 4px; }
+:focus-visible { outline: 3px solid var(--color-cobre-400); outline-offset: 2px; border-radius: 4px; }
 
 /* Botões respondem ao mouse: sobem 1px ao passar e afundam ao clicar (sem movimento para quem pede menos animação) */
 @utility btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 min-h-11 text-sm font-semibold transition duration-150 motion-safe:hover:-translate-y-px motion-safe:active:translate-y-0 motion-safe:active:scale-[.98] disabled:opacity-50 disabled:cursor-not-allowed disabled:translate-y-0; }
-@utility btn-primary { @apply btn bg-cobre-500 text-acento-texto hover:bg-cobre-400; }
-@utility btn-op { @apply btn bg-sangue-700 text-white hover:bg-sangue-600; }
-@utility btn-secondary { @apply btn border border-stone-400 bg-superficie text-verde-900 hover:border-cobre-500 hover:bg-marfim-100; }
+@utility btn-primary { @apply btn bg-cobre-500 text-acento-texto hover:bg-sangue-800 hover:ring-1 hover:ring-cobre-400; }
+@utility btn-op { @apply btn-primary; }
+@utility btn-secondary { @apply btn border border-stone-300 bg-superficie text-verde-900 hover:border-cobre-500 hover:bg-marfim-100; }
 @utility btn-ghost { @apply btn text-verde-900 hover:bg-marfim-100; }
 @utility btn-danger { @apply btn border border-red-300 bg-superficie text-red-800 hover:bg-red-50; }
-@utility btn-sm { @apply min-h-9 px-3 text-xs; }
-@utility input { @apply block w-full rounded-lg border border-stone-300 bg-superficie px-3 min-h-11 text-base text-stone-900 placeholder:text-stone-400 focus:border-cobre-500; }
+@utility btn-sm { @apply min-h-9 px-3 text-sm; }
+@utility input { @apply block w-full rounded-lg border border-stone-300 bg-stone-50 px-3 min-h-11 text-base text-stone-900 placeholder:text-stone-400 focus:border-cobre-500; }
 textarea.input { @apply py-2; }
 @utility label { @apply mb-1 block text-sm font-semibold text-stone-800; }
-@utility hint { @apply mt-1 text-xs text-stone-600; }
+@utility hint { @apply mt-1 text-sm text-stone-600; }
 @utility card { @apply rounded-xl border border-stone-200 bg-superficie p-4 shadow-sm; }
 @utility badge { @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold; }
 @utility h1 { @apply font-[family-name:var(--font-display)] text-3xl font-bold text-verde-900; }
 @utility h2 { @apply font-[family-name:var(--font-display)] text-xl font-bold text-verde-900; }
 @utility stat { @apply rounded-lg border border-stone-300 bg-superficie p-2 text-center; }
 @utility stat-value { @apply font-[family-name:var(--font-display)] text-2xl font-bold tabular-nums text-stone-900; }
-@utility stat-label { @apply text-[11px] font-semibold uppercase tracking-wide text-stone-600; }
+@utility stat-label { @apply text-xs font-semibold uppercase tracking-wide text-stone-600; }

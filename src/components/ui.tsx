@@ -4,9 +4,9 @@ import { IconD20, IconEye } from "./icons";
 
 export function SystemBadge({ system, className = "" }: { system: string; className?: string }) {
   return system === "op" ? (
-    <span className={`badge bg-sangue-700 text-papel-100 ${className}`}><IconEye className="h-3.5 w-3.5" /> Ordem Paranormal</span>
+    <span className={`badge bg-sangue-700 text-white ${className}`}><IconEye className="h-3.5 w-3.5" /> Ordem Paranormal</span>
   ) : (
-    <span className={`badge bg-verde-800 text-marfim-50 ${className}`}><IconD20 className="h-3.5 w-3.5" /> D&amp;D</span>
+    <span className={`badge border border-cobre-400 text-cobre-400 ${className}`}><IconD20 className="h-3.5 w-3.5" /> D&amp;D</span>
   );
 }
 

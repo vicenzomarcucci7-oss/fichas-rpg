@@ -112,7 +112,7 @@ function BooksSection({ books, onChange, setMsg }: { books: Book[]; onChange: ()
               <p className="text-xs text-stone-600">{RULE_VERSIONS[b.version as keyof typeof RULE_VERSIONS]?.label} · {b.edition || "edição não informada"} · {b.language} · revisão {b.revision} · {b.pageCount} páginas{b.ocrPages ? ` · ${b.ocrPages} com OCR` : ""}</p>
               {(b.status === "processando" || b.status === "pendente") && (
                 <div className="mt-1 h-2 w-full max-w-sm overflow-hidden rounded bg-stone-200" role="progressbar" aria-valuenow={b.progress} aria-valuemin={0} aria-valuemax={100} aria-label={`Progresso de ${b.title}`}>
-                  <div className="h-full bg-verde-700 transition-all" style={{ width: `${b.progress}%` }} />
+                  <div className="h-full bg-cobre-500 transition-all" style={{ width: `${b.progress}%` }} />
                 </div>
               )}
               {b.failedPages.length > 0 && (

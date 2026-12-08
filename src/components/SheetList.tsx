@@ -50,7 +50,7 @@ export function SheetList() {
       {rows === null ? <p>Carregando…</p> : rows.length === 0 ? <p className="text-stone-700">Nenhuma ficha encontrada.</p> : (
         <ul className="grid gap-3 md:grid-cols-2">
           {rows.map((r) => (
-            <li key={r.id} className={`card border-l-4 ${r.system === "op" ? "border-l-sangue-700" : "border-l-verde-800"}`} data-testid="sheet-item">
+            <li key={r.id} className={`card border-l-4 ${r.system === "op" ? "border-l-sangue-700" : "border-l-stone-500"}`} data-testid="sheet-item">
               <div className="flex flex-wrap items-center gap-2">
                 <SystemBadge system={r.system} />
                 <span className="badge bg-stone-100 text-stone-800">{SHEET_KINDS[r.kind as keyof typeof SHEET_KINDS]?.short}</span>

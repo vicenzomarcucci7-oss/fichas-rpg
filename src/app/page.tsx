@@ -7,18 +7,18 @@ export default function Home() {
   return (
     <div>
       <section className="grid md:grid-cols-2">
-        <div className="relative isolate min-h-[300px] overflow-hidden bg-verde-950 text-marfim-50">
+        <div className="relative isolate min-h-[300px] overflow-hidden bg-verde-950 text-papel-100">
           <DndArt className="absolute inset-0 -z-10 h-full w-full opacity-90" />
           <div className="flex h-full flex-col justify-end bg-gradient-to-t from-verde-950/95 via-verde-950/50 to-transparent p-6">
             <p className="flex items-center gap-2 text-sm font-semibold text-cobre-400"><IconD20 className="h-5 w-5" /> Dungeons &amp; Dragons</p>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Personagens, monstros e chefes</h2>
-            <p className="mt-1 max-w-md text-sm text-marfim-200">Regras de 2014 e 2024, cálculos explicados passo a passo e exportação no modelo da sua mesa.</p>
+            <p className="mt-1 max-w-md text-sm text-papel-200">Regras de 2014 e 2024, cálculos explicados passo a passo e exportação no modelo da sua mesa.</p>
           </div>
         </div>
         <div className="relative isolate min-h-[300px] overflow-hidden bg-grafite-950 text-papel-100">
           <OpArt className="absolute inset-0 -z-10 h-full w-full opacity-90" />
           <div className="flex h-full flex-col justify-end bg-gradient-to-t from-grafite-950/95 via-grafite-950/50 to-transparent p-6">
-            <p className="flex items-center gap-2 text-sm font-semibold text-red-300"><IconEye className="h-5 w-5" /> Ordem Paranormal RPG</p>
+            <p className="flex items-center gap-2 text-sm font-semibold text-cobre-400"><IconEye className="h-5 w-5" /> Ordem Paranormal RPG</p>
             <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold">Agentes e ameaças</h2>
             <p className="mt-1 max-w-md text-sm text-papel-200">NEX, PV, PE, Sanidade, perícias, rituais e criaturas com presença perturbadora.</p>
           </div>
