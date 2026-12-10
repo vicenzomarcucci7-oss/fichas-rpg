@@ -133,6 +133,7 @@ function main() {
   async function fail(e) {
     state = "error";
     log.error("Falha na inicialização", e);
+    if (e && e.detail) log.error(`Detalhe: ${e.detail}`);
     await stopServices();
     if (!win) return;
     const message = e instanceof FriendlyError ? e.message : "Aconteceu um erro inesperado ao abrir o Fichas RPG.";

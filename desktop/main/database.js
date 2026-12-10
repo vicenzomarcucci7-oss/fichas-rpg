@@ -85,7 +85,10 @@ class LocalDatabase {
       "-c logging_collector=off",
     ].join(" ");
     const r = await run(exe(this.binDir, "pg_ctl"), ["start", "-D", this.dataDir, "-l", this.logFile, "-w", "-t", "90", "-o", opts], { timeout: 120_000 });
-    if (r.code !== 0) throw new FriendlyError("Não foi possível iniciar o banco de dados local.", (r.stderr || r.stdout).slice(-2000));
+    if (r.code !== 0) {
+      this.log.error(`pg_ctl start falhou (código ${r.code}): ${(r.stdout + r.stderr).trim().slice(-2000)} ${r.error && r.error.message ? r.error.message : ""}`);
+      throw new FriendlyError("Não foi possível iniciar o banco de dados local.", (r.stderr || r.stdout || (r.error && r.error.message) || "").slice(-2000));
+    }
     this.running = true;
     await this.ensureDatabase();
   }
