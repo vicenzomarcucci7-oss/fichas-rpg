@@ -113,6 +113,9 @@ console.log("\n[3] Desinstalação preserva os dados");
 const m = /^"([^"]+)"\s*(.*)$/.exec(entry.UninstallString) || [null, entry.UninstallString, ""];
 spawnSync(m[1], [...m[2].split(/\s+/).filter(Boolean), "/S"], { timeout: 120_000 });
 check(await waitGone(exe), "Programa removido pela desinstalação");
+// O desinstalador silencioso do NSIS se copia para uma pasta temporária e continua depois que o
+// processo chamado termina: espera ele acabar de tirar o registro e os atalhos.
+for (let i = 0; i < 120 && (uninstallEntry() || fs.existsSync(desktopLnk) || fs.existsSync(startLnk)); i++) await new Promise((r) => setTimeout(r, 500));
 check(!uninstallEntry(), "Some de Aplicativos instalados");
 check(!fs.existsSync(desktopLnk) && !fs.existsSync(startLnk), "Atalhos removidos");
 check(fs.existsSync(path.join(APPDATA_DIR, "banco", "PG_VERSION")), "Fichas e configurações continuam guardadas após desinstalar");
