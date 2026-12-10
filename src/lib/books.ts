@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { createRequire } from "node:module";
+import { pathToFileURL } from "node:url";
 import { prisma } from "./db";
 import { absPath } from "./storage";
 
@@ -55,7 +56,8 @@ async function pdfjs(): Promise<PdfJs> {
   if (!pdfjsP) {
     pdfjsP = import("pdfjs-dist/legacy/build/pdf.mjs").then((m) => {
       const req = createRequire(import.meta.url);
-      m.GlobalWorkerOptions.workerSrc = req.resolve("pdfjs-dist/legacy/build/pdf.worker.mjs");
+      // URL file:// (no Windows um caminho "C:\..." não é aceito pelo import do pdf.js)
+      m.GlobalWorkerOptions.workerSrc = pathToFileURL(req.resolve("pdfjs-dist/legacy/build/pdf.worker.mjs")).href;
       return m;
     });
   }
