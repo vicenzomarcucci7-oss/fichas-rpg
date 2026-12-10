@@ -32,7 +32,15 @@ jobs:
       CSC_IDENTITY_AUTO_DISCOVERY: "false" # sem certificado de assinatura
       PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
     steps:
-      - uses: actions/checkout@v4
+      # O repositório usa objetos SHA-256, que a ação actions/checkout ainda não suporta.
+      - name: Obter o código
+        shell: bash
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "${GITHUB_SHA}" || echo "::warning::A branch avançou desde o disparo; usando $(git rev-parse HEAD)"
 
       - uses: actions/setup-node@v4
         with:
