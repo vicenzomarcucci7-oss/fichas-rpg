@@ -6,3 +6,9 @@ storage
 next-env.d.ts
 e2e/out
 public/pdf.worker.min.mjs
+.next-desktop
+dados-exportados
+desktop/node_modules
+desktop/build
+desktop/dist
+desktop/resources/fonts
