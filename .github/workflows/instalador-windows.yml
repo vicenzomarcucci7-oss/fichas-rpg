@@ -1,0 +1,104 @@
+# Gera o instalador do Fichas RPG para Windows (Fichas-RPG-Setup-<versão>.exe) e testa num Windows limpo.
+# Como usar: aba "Actions" > "Instalador Windows" > "Run workflow". O arquivo fica em "Artifacts" no fim da execução.
+# Não publica nenhuma Release: o download é só pelos artefatos desta página.
+name: Instalador Windows
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+    # Branches de desenvolvimento: só quando o aplicativo desktop ou este arquivo mudam.
+    branches: ["claude/**"]
+    paths:
+      - "desktop/**"
+      - ".github/workflows/instalador-windows.yml"
+      - "next.config.mjs"
+      - "src/lib/settings.ts"
+      - "src/lib/transfer.ts"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: instalador-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      CSC_IDENTITY_AUTO_DISCOVERY: "false" # sem certificado de assinatura
+      PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            desktop/package-lock.json
+
+      - name: Instalar dependências do site
+        run: npm ci
+
+      - name: Testes unitários e verificação de tipos
+        run: |
+          npm test
+          npx tsc --noEmit
+
+      - name: Instalar dependências do aplicativo desktop
+        run: npm ci --prefix desktop
+
+      - name: Montar o servidor interno (Next standalone + worker)
+        run: npm run desktop:build
+
+      - name: Gerar o instalador (electron-builder + NSIS) e conferir o conteúdo
+        run: npm --prefix desktop run dist
+
+      - name: Ferramenta de testes (Playwright, sem navegadores)
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm install --no-audit --no-fund playwright@1.63.0
+          echo "NODE_PATH=$RUNNER_TEMP/pw/node_modules" >> "$GITHUB_ENV"
+
+      - name: Testar o aplicativo empacotado
+        shell: bash
+        run: DESKTOP_EXE="$PWD/desktop/dist/win-unpacked/Fichas RPG.exe" DESKTOP_E2E_OUT="$PWD/desktop/dist/teste-desktop" node desktop/tests/desktop-e2e.mjs
+
+      - name: Testar instalação, desinstalação e reinstalação
+        run: node desktop/tests/windows-install.mjs
+
+      - name: Checksum SHA-256
+        shell: pwsh
+        run: |
+          Get-ChildItem desktop/dist/Fichas-RPG-Setup-*.exe | ForEach-Object {
+            $h = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$h  $($_.Name)" | Out-File -Encoding ascii "$($_.FullName).sha256"
+            "| $($_.Name) | $([math]::Round($_.Length / 1MB, 1)) MB | ``$h`` |" | Out-File -Append -Encoding utf8 $env:GITHUB_STEP_SUMMARY
+          }
+
+      - name: Enviar o instalador
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fichas-RPG-instalador-windows
+          path: |
+            desktop/dist/Fichas-RPG-Setup-*.exe
+            desktop/dist/Fichas-RPG-Setup-*.exe.sha256
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+      - name: Enviar registros dos testes (se algo falhar)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: registros-dos-testes
+          path: |
+            desktop/dist/teste-windows/
+            desktop/dist/teste-desktop/
+          if-no-files-found: ignore
+          retention-days: 7
