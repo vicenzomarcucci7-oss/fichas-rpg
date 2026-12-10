@@ -1,0 +1,63 @@
+# Confere que a versão Docker continua funcionando (docker compose up) e que a exportação de dados
+# usada pelo exportar-dados.bat funciona dentro do contêiner. Não publica nada.
+name: Verificar Docker
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "Dockerfile"
+      - "docker-compose.yml"
+      - "docker/**"
+      - ".dockerignore"
+      - "package.json"
+      - "package-lock.json"
+      - "next.config.mjs"
+      - "scripts/**"
+      - "src/lib/**"
+      - ".github/workflows/verificar-docker.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verificar-docker-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # O repositório usa objetos SHA-256, que a ação actions/checkout ainda não suporta.
+      - name: Obter o código
+        run: |
+          git init -q --object-format=sha256 .
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "${GITHUB_REF}"
+          git checkout -q FETCH_HEAD
+
+      - name: Subir com docker compose (como o iniciar.bat)
+        run: docker compose up -d --build
+
+      - name: Esperar o site e testar o básico
+        run: |
+          for i in $(seq 1 60); do curl -fs -o /dev/null http://localhost:3000/entrar && break; sleep 3; done
+          curl -fs -o /dev/null http://localhost:3000/entrar
+          curl -fs -c c.txt -H 'content-type: application/json' -d '{"name":"CI","email":"ci@docker.local","password":"senha-ci-12345"}' http://localhost:3000/api/auth/register
+          ID=$(curl -fs -b c.txt -H 'content-type: application/json' -d '{"kind":"dnd_pc","version":"dnd-5e-2024","name":"Ficha Docker"}' http://localhost:3000/api/sheets | jq -r .id)
+          curl -fs -b c.txt -o ficha.pdf "http://localhost:3000/api/sheets/$ID/export?format=pdf"
+          head -c 5 ficha.pdf | grep -q '%PDF-'
+          curl -fs -b c.txt http://localhost:3000/api/settings/ai | jq -e '.allowed == true'
+
+      - name: Exportar dados (mesmos comandos do exportar-dados.bat)
+        run: |
+          docker compose exec -T app sh -c "rm -rf /tmp/fichas-exportados && npx tsx scripts/export-all.ts /tmp/fichas-exportados"
+          docker compose cp app:/tmp/fichas-exportados ./dados-exportados
+          jq -e '.format == "fichas-rpg-dados" and .counts.Sheet == 1 and .counts.User >= 2' dados-exportados/fichas-rpg-dados.json
+          test ! -e dados-exportados/arquivos/.config
+
+      - name: Registros do contêiner (se algo falhar)
+        if: failure()
+        run: docker compose logs --tail 200
