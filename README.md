@@ -17,7 +17,7 @@ Você só precisa instalar um programa, o Docker Desktop. Ele já traz o banco d
 
 Para desligar, dê dois cliques em **parar.bat**. Para usar de novo, abra o Docker Desktop e clique em **iniciar.bat**. Suas fichas e livros ficam guardados entre um uso e outro.
 
-Para ligar a IA (opcional): na pasta, copie `.env.example` com o nome `.env`, abra no Bloco de Notas, coloque sua chave em `ANTHROPIC_API_KEY="..."`, salve e rode o **iniciar.bat** de novo.
+Para ligar a IA (opcional): com o site aberto, clique em **Configurações** no menu de cima, cole sua chave da Anthropic, clique em **Salvar chave** e depois em **Testar a chave**. A tela explica como conseguir uma chave.
 
 O restante deste README é para quem quer rodar sem Docker ou mexer no código.
 
@@ -112,11 +112,22 @@ Abra http://localhost:3000. O processador (`npm run worker`) precisa estar rodan
 4. Clique em **Validar: exportar ficha de amostra**. A amostra tem nome, atributos, perícias, PV e textos longos com acentos; o resultado mostra o que passou e abre o PDF para conferência. Campos sem mapeamento e textos que não couberem vão para uma página complementar, sem perda.
 5. Em **Conjuntos padrão por mesa**, escolha o modelo de cada tipo de ficha e os livros habilitados. Fichas novas carregam esse conjunto automaticamente; cada ficha pode mudar livros e modelo só para si, na etapa **Fontes e modelo**. A ficha registra quais revisões de modelo e livros usou.
 
+### Rolar dados
+
+Na ficha, o botão **Rolar dados** (ou a etapa de mesmo nome) abre um painel para rolar sem sair da construção:
+
+- dados livres (d4 a d100, com quantidade e modificador) e expressões como `2d6+3` ou `1d8+1d6`;
+- D&D: d20 normal, com vantagem ou desvantagem; gerar os 6 atributos (4d6, descarta o menor) e aplicar na ficha; rolar a vida dos níveis acima do 1º e aplicar na ficha;
+- Ordem Paranormal: teste por atributo (um d20 por ponto, fica o maior; com atributo 0, 2d20 e fica o menor).
+
+As rolagens usam o gerador aleatório seguro do navegador. O app nunca rola de novo por conta própria: só o que você aplicar fica salvo.
+
 ### Configurar a IA
 
 A IA é opcional. Sem ela o construtor manual funciona por completo, e o botão de IA avisa que ela está indisponível.
 
-- IA real: defina `ANTHROPIC_API_KEY` no `.env` (modelo em `AI_MODEL`, padrão `claude-opus-5-5`).
+- IA real no seu PC: menu **Configurações** → cole a chave, escolha o modelo, **Salvar chave** e **Testar a chave**. A chave fica em `STORAGE_DIR/.config/ia.json` (só leitura do dono do arquivo), nunca volta para o navegador (a tela mostra só os 4 últimos caracteres) e pode ser removida pela mesma tela. Essa tela só aceita a chave quando o servidor roda com `LOCAL_SETTINGS="1"` (já ligado no Docker do **iniciar.bat**); num servidor na internet deixe `"0"` e use o `.env`.
+- IA real pelo `.env`: defina `ANTHROPIC_API_KEY` (modelo em `AI_MODEL`, padrão `claude-opus-5-5`). A chave salva pela tela Configurações tem prioridade sobre a do `.env`.
 - Demonstração sem chave: `AI_PROVIDER="demo"` devolve respostas **SIMULADAS** e marcadas como tal (útil para testes).
 - Desligar: `AI_PROVIDER="off"`.
 - `AI_DAILY_LIMIT` limita as chamadas por usuário em 24 h. Respostas iguais para a mesma entrada ficam em cache por 7 dias.
@@ -136,6 +147,8 @@ Testes pela interface (navegador real com Playwright). Exigem o servidor rodando
 ```bash
 npm run e2e
 ```
+
+O fluxo 7 (rolar dados e tela Configurações) precisa do servidor com `LOCAL_SETTINGS=1`.
 
 O fluxo com geração por IA precisa do servidor iniciado com `AI_PROVIDER=demo`:
 

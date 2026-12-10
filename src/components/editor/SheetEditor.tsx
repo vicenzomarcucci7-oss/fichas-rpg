@@ -14,13 +14,14 @@ import { DND_MONSTER_STEPS, DndMonsterStep, OP_AGENT_STEPS, OpAgentStep, OP_THRE
 import { FeaturesEditor } from "./FeaturesEditor";
 import { AiPanel } from "./AiPanel";
 import { SourcesPanel } from "./SourcesPanel";
+import { DicePanel } from "./DicePanel";
 import { Preview } from "./Preview";
 import { Txt, type Upd } from "./common";
 
 export type EditorInit = { id: string; status: string; doc: SheetDoc; sources: Sources; originSheetId: string | null; updatedAt: string };
 
 const STEPS = { dnd_pc: DND_PC_STEPS, dnd_monster: DND_MONSTER_STEPS, op_agent: OP_AGENT_STEPS, op_threat: OP_THREAT_STEPS } as const;
-const EXTRA = [{ id: "habilidades", label: "Habilidades e textos" }, { id: "ia", label: "Sugestões da IA" }, { id: "fontes", label: "Fontes e modelo" }, { id: "revisao", label: "Revisão e exportação" }];
+const EXTRA = [{ id: "dados", label: "Rolar dados" }, { id: "habilidades", label: "Habilidades e textos" }, { id: "ia", label: "Sugestões da IA" }, { id: "fontes", label: "Fontes e modelo" }, { id: "revisao", label: "Revisão e exportação" }];
 
 function safeCompute(doc: SheetDoc): Computed {
   try { return computeSheet(doc); } catch (e) { const c = emptyComputed(doc.kind); c.issues.push({ level: "erro", message: `Falha no cálculo: ${(e as Error).message}` }); return c; }
@@ -137,6 +138,8 @@ export function SheetEditor({ init }: { init: EditorInit }) {
             </div>
           )}
         </div>;
+      case "dados":
+        return <DicePanel doc={doc} upd={upd} c={c} />;
       case "ia":
         return <AiPanel sheetId={init.id} doc={doc} setDoc={setDoc} autoIdea={autoIdea} onAutoDone={() => { setAutoIdea(null); router.replace(`/fichas/${init.id}`); }} proposal={proposal} setProposal={setProposal} busy={aiBusy} setBusy={setAiBusy} />;
       case "fontes":
@@ -176,6 +179,7 @@ export function SheetEditor({ init }: { init: EditorInit }) {
         </div>
         <nav className="flex flex-wrap gap-2" aria-label="Ações da ficha">
           <button type="button" className="btn-secondary btn-sm" onClick={() => save()} disabled={saving}>Salvar rascunho</button>
+          <button type="button" className="btn-secondary btn-sm" onClick={() => { setStep("dados"); setShowPreview(false); }}>Rolar dados</button>
           <Link className="btn-secondary btn-sm" href={`/fichas/${init.id}/sessao`}>Modo de sessão</Link>
           <Link className="btn-secondary btn-sm" href={`/fichas/${init.id}/recriar`}>Recriar em outro sistema</Link>
         </nav>

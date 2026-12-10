@@ -17,17 +17,18 @@ import { OP_CLASSES, OP_ORIGINS, OP_SKILLS } from "@/rules/op/data";
 import { CR_LIST } from "@/rules/dnd/data";
 import { generateSchema, ReviewSchema, SuggestSchema, toStrictJsonSchema, type AiFeature } from "./schemas";
 import { demoGenerate, demoReview, demoSuggest } from "./demo";
+import { effectiveAi } from "@/lib/settings";
 import { aiBuildToPatch, applyProposal, type Proposal, type ProposalFeature } from "./apply";
 import type { ParsedRequest } from "@/lib/parse-request";
 
 export function aiStatus() {
   const prov = (process.env.AI_PROVIDER || "").toLowerCase();
-  const hasKey = !!process.env.ANTHROPIC_API_KEY;
-  const model = process.env.AI_MODEL || "claude-opus-5-5";
+  const { apiKey, model } = effectiveAi();
+  const hasKey = !!apiKey;
   if (prov === "off") return { available: false, provider: null, simulated: false, model, reason: "IA desativada pela configuração (AI_PROVIDER=off)." };
   if (prov === "demo") return { available: true, provider: "demo" as const, simulated: true, model: "demo", reason: "Provedor de demonstração: respostas SIMULADAS, sem IA real." };
   if (hasKey) return { available: true, provider: "anthropic" as const, simulated: false, model, reason: "" };
-  return { available: false, provider: null, simulated: false, model, reason: "IA indisponível: nenhuma chave configurada. O construtor manual continua funcionando." };
+  return { available: false, provider: null, simulated: false, model, reason: "IA indisponível: nenhuma chave configurada. Cadastre uma em Configurações; o construtor manual continua funcionando." };
 }
 
 const DAILY_LIMIT = () => Number(process.env.AI_DAILY_LIMIT || 40);
@@ -121,7 +122,7 @@ async function callModel<T>(opts: { userId: string; task: string; schema: z.ZodT
     await prisma.aiUsage.create({ data: { userId: opts.userId, task: opts.task, provider: "demo", model: "demo", status: "ok", cacheKey, response: data as object } });
     return { data, cached: false, simulated: true };
   }
-  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const client = new Anthropic({ apiKey: effectiveAi().apiKey });
   const jsonSchema = toStrictJsonSchema(opts.schema as unknown as z.ZodTypeAny);
   const run = async (withFormat: boolean, repair?: string) => {
     const content = repair ? `${opts.user}\n\nSua resposta anterior não passou na validação: ${repair}\nResponda novamente somente com JSON válido.` : opts.user;

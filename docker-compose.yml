@@ -30,6 +30,8 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       AI_PROVIDER: ${AI_PROVIDER:-}
       AI_MODEL: ${AI_MODEL:-claude-opus-5-5}
+      # Permite cadastrar a chave de IA pela tela Configurações (o site roda só no seu PC).
+      LOCAL_SETTINGS: "1"
       AI_DAILY_LIMIT: ${AI_DAILY_LIMIT:-40}
     ports:
       # Só acessível neste computador.

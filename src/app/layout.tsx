@@ -22,6 +22,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/criar">Criar ficha</Link>
             <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/fichas">Minhas fichas</Link>
             <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/biblioteca">Livros e modelos</Link>
+            <Link className="btn-ghost btn-sm text-barra-texto hover:bg-barra-hover" href="/configuracoes">Configurações</Link>
             <span className="ml-auto flex items-center gap-2 text-sm">
               {user ? (
                 <>
