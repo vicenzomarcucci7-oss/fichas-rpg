@@ -271,6 +271,11 @@ process.kill(mainPid, "SIGKILL");
 let orphans = [];
 for (let i = 0; i < 20; i++) { await sleep(500); orphans = ["server", "worker"].filter((k) => alive(before[k])); if (!orphans.length) break; }
 check(!orphans.length, "Servidor e processador de livros terminam junto com o programa (mesmo à força)", orphans.join(", "));
+if (process.platform === "win32") {
+  // Diagnóstico: quem do Fichas RPG ainda está vivo depois do encerramento forçado
+  const list = spawnSync("powershell.exe", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like '*Fichas RPG*' -or $_.ExecutablePath -like '*embedded-postgres*' } | ForEach-Object { '{0} pai={1} {2}' -f $_.ProcessId, $_.ParentProcessId, ($_.CommandLine.Substring(0, [Math]::Min(220, $_.CommandLine.Length))) }"], { encoding: "utf8" });
+  console.log(`    processos após o encerramento forçado (main=${mainPid}, server=${before.server}, worker=${before.worker}):\n${list.stdout}`);
+}
 // Subprocessos do Chromium órfãos do SIGKILL do próprio teste não contam como vazamento do aplicativo.
 for (const l of procsFor(D1)) if (/electron|fichas/i.test(l) && !/postgres/.test(l)) ignoredPids.add(l.trim().split(/\s+/)[0]);
 ({ app, win, t0 } = await launch(D1, NO_OCR));
