@@ -1,0 +1,57 @@
+# Instalador do Fichas RPG para Windows (NSIS). Gere com: npm run desktop:dist (no Windows ou no GitHub Actions).
+appId: com.fichasrpg.desktop
+productName: Fichas RPG
+copyright: Fichas RPG
+directories:
+  output: dist
+  buildResources: resources
+files:
+  - main/**
+  - preload/**
+  - resources/**
+  - package.json
+  - "!tests/**"
+  - "!scripts/**"
+  - "!build/**"
+  - "!dist/**"
+  - "!**/*.map"
+  - "!**/*.d.ts"
+  - "!**/{README,CHANGELOG,HISTORY}*.md"
+# Binários do PostgreSQL precisam ficar fora do pacote .asar para poderem rodar.
+asarUnpack:
+  - node_modules/@embedded-postgres/**
+  - main/child-launcher.js
+# O servidor interno (build/server) é copiado para resources/server por este passo:
+afterPack: scripts/after-pack.cjs
+compression: maximum
+electronLanguages:
+  - pt-BR
+  - en-US
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.ico
+  artifactName: Fichas-RPG-Setup-${version}.${ext}
+  # Sem certificado de assinatura digital: o Windows pode mostrar o aviso do SmartScreen.
+  signAndEditExecutable: true
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: false
+  allowToChangeInstallationDirectory: false
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Fichas RPG
+  uninstallDisplayName: Fichas RPG
+  runAfterFinish: true
+  # Fichas, livros e configurações (pasta %APPDATA%\Fichas RPG) NUNCA são apagados na desinstalação.
+  deleteAppDataOnUninstall: false
+  installerLanguages: [pt_BR]
+  language: "1046"
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+linux:
+  target: dir
+  icon: resources/icon.png
+  category: Game
