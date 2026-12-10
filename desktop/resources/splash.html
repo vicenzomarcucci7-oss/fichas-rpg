@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'">
+<title>Fichas RPG</title>
+<link rel="stylesheet" href="splash.css">
+</head>
+<body>
+<main>
+  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 2 7 12l5 10 5-10z"/><path d="M3 7l4 5H3m18-5-4 5h4M7 12h10"/></svg>
+  <h1>Fichas RPG</h1>
+  <p class="sub">D&amp;D 5e e Ordem Paranormal</p>
+
+  <section id="loading" aria-live="polite">
+    <div class="bar" role="progressbar" aria-label="Carregando"><span></span></div>
+    <p id="status">Iniciando o Fichas RPG...</p>
+  </section>
+
+  <section id="error" hidden role="alert">
+    <h2>Não foi possível abrir o Fichas RPG</h2>
+    <p id="error-message"></p>
+    <p class="hint">Suas fichas e livros continuam guardados. Tente de novo; se o problema continuar, abra os registros e envie o arquivo <strong>aplicativo.log</strong> para quem dá suporte.</p>
+    <details><summary>Detalhes técnicos</summary><pre id="error-detail"></pre></details>
+    <div class="actions">
+      <button id="retry" class="primary">Tentar novamente</button>
+      <button id="logs">Abrir registros</button>
+      <button id="quit">Fechar</button>
+    </div>
+  </section>
+</main>
+<script src="splash.js"></script>
+</body>
+</html>

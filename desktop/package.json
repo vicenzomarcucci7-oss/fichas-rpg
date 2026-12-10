@@ -1,0 +1,28 @@
+{
+  "name": "fichas-rpg-desktop",
+  "productName": "Fichas RPG",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fichas RPG para Windows: fichas de D&D e Ordem Paranormal, sem Docker nem navegador.",
+  "author": "Fichas RPG",
+  "license": "UNLICENSED",
+  "main": "main/index.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never && node scripts/check-package.mjs",
+    "dist:linux-dir": "electron-builder --linux dir --x64 --publish never && node scripts/check-package.mjs",
+    "check": "node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "electron": "45.7.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2"
+  },
+  "optionalDependencies": {
+    "@embedded-postgres/linux-x64": "16.16.0-beta.19",
+    "@embedded-postgres/windows-x64": "16.16.0-beta.19"
+  }
+}

@@ -17,7 +17,13 @@
     "test": "vitest run",
     "e2e": "node e2e/run-e2e.mjs",
     "typecheck": "tsc --noEmit",
-    "postinstall": "prisma generate && node scripts/copy-pdf-worker.mjs"
+    "postinstall": "prisma generate && node scripts/copy-pdf-worker.mjs",
+    "desktop:install": "npm --prefix desktop ci",
+    "desktop:build": "node desktop/scripts/build-server.mjs",
+    "desktop:dev": "npm run desktop:build && npm --prefix desktop start",
+    "desktop:test": "node desktop/tests/desktop-e2e.mjs",
+    "desktop:dist": "npm run desktop:build && npm --prefix desktop run dist",
+    "export:data": "tsx scripts/export-all.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",
