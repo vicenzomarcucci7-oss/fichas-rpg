@@ -50,12 +50,29 @@ async function launch(dir, env = {}) {
 
 async function waitState(app, want = ["ready", "error"], timeout = 120_000) {
   const t0 = Date.now();
+  let s = null;
   while (Date.now() - t0 < timeout) {
-    const s = await app.evaluate(() => global.fichasTest?.state).catch(() => null);
-    if (want.includes(s)) return s;
+    s = await app.evaluate(() => global.fichasTest?.state).catch(() => null);
+    if (want.includes(s)) break;
     await sleep(200);
   }
-  return null;
+  if (s !== "ready" && want.includes("ready")) await dumpLogs(app);
+  return want.includes(s) ? s : null;
+}
+
+/** Mostra os registros do aplicativo quando algo inesperado acontece (diagnóstico no CI). */
+const dumped = new Set();
+async function dumpLogs(app) {
+  const dir = await app.evaluate(() => global.fichasTest?.paths?.logs).catch(() => null);
+  if (!dir || dumped.has(dir)) return;
+  dumped.add(dir);
+  for (const f of ["aplicativo.log", "banco.log", "servidor.log"]) {
+    try {
+      const t = fs.readFileSync(path.join(dir, f), "utf8");
+      console.log(`\n----- ${f} (fim) -----\n${t.slice(-3000)}\n----------`);
+      fs.copyFileSync(path.join(dir, f), path.join(OUT, `${path.basename(path.dirname(dir))}-${f}`));
+    } catch { /* ainda não existe */ }
+  }
 }
 
 const origin = (app) => app.evaluate(() => global.fichasTest.origin);

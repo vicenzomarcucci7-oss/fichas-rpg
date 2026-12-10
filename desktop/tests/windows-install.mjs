@@ -49,6 +49,11 @@ async function launch(exe) {
   let st = null;
   while (Date.now() - t0 < 180_000) { st = await app.evaluate(() => global.fichasTest?.state).catch(() => null); if (st === "ready" || st === "error") break; await sleep(250); }
   const ms = Date.now() - t0;
+  if (st !== "ready") {
+    for (const f of ["aplicativo.log", "banco.log", "servidor.log"]) {
+      try { console.log(`\n----- ${f} (fim) -----\n${fs.readFileSync(path.join(APPDATA_DIR, "registros", f), "utf8").slice(-3000)}`); } catch {}
+    }
+  }
   if (st === "ready") await win.waitForURL(/^http:\/\/127\.0\.0\.1/, { timeout: 60_000 });
   return { app, win, st, ms, origin: await app.evaluate(() => global.fichasTest.origin) };
 }
