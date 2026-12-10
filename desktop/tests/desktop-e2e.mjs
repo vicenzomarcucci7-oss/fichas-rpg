@@ -221,7 +221,7 @@ for (let i = 0; i < 120; i++) {
   if (["pronto", "parcial", "erro"].includes(b1?.status) && ["pronto", "parcial", "erro"].includes(b2?.status)) break;
   await sleep(1000);
 }
-check(b1?.status === "pronto", "Worker processou PDF com texto selecionável", b1?.status);
+check(b1?.status === "pronto", "Worker processou PDF com texto selecionável", `${b1?.status}${b1?.error ? " — " + b1.error : ""}`);
 check(["pronto", "parcial"].includes(b2?.status) && JSON.stringify(b2?.failedPages).includes("OCR"), "Página que exige OCR é marcada com motivo, sem derrubar nada", `${b2?.status} ${JSON.stringify(b2?.failedPages).slice(0, 120)}`);
 r = await call(win, `${O1}/api/sources/search?q=${encodeURIComponent("dano")}&system=dnd`);
 check(r.status === 200, "Busca nos livros indexados responde", `status ${r.status}`);

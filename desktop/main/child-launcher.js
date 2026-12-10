@@ -11,4 +11,11 @@ process.stdin.on("close", bye);
 process.stdin.on("error", bye);
 process.stdin.resume();
 process.stdin.unref(); // não impede scripts curtos (seed, importação) de terminarem
+// Reforço: confere de tempos em tempos se o aplicativo principal ainda existe.
+const parent = Number(process.env.FICHAS_RPG_PARENT_PID);
+if (parent) {
+  setInterval(() => {
+    try { process.kill(parent, 0); } catch (e) { if (e.code === "ESRCH") bye(); }
+  }, 1500).unref();
+}
 require(target);

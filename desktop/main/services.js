@@ -24,7 +24,7 @@ function freePort() {
 function nodeProcess(script, args, { cwd, env, logStream }) {
   const child = spawn(process.execPath, [LAUNCHER, script, ...args], {
     cwd,
-    env: { ...process.env, ...env, ELECTRON_RUN_AS_NODE: "1" },
+    env: { ...process.env, ...env, ELECTRON_RUN_AS_NODE: "1", FICHAS_RPG_PARENT_PID: String(process.pid) },
     windowsHide: true,
     stdio: ["pipe", "pipe", "pipe"],
   });

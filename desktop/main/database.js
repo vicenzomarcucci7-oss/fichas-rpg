@@ -1,7 +1,7 @@
 // Banco PostgreSQL 16 embutido (binários do projeto embedded-postgres).
 // Usa pg_ctl para iniciar e parar: no Windows ele funciona mesmo com usuário administrador
 // e o desligamento é sempre limpo ("fast"), sem matar o processo à força.
-const { execFile, execFileSync } = require("node:child_process");
+const { spawn, execFileSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 const { Client } = require("pg");
@@ -20,11 +20,27 @@ function exe(binDir, name) {
   return path.join(binDir, process.platform === "win32" ? `${name}.exe` : name);
 }
 
+/**
+ * Roda initdb/pg_ctl e espera o processo TERMINAR (evento "exit"). Não espera os canais de saída
+ * fecharem: no Windows o postgres iniciado pelo pg_ctl herda esses canais e os manteria abertos.
+ */
 function run(file, args, opts = {}) {
   return new Promise((resolve) => {
-    execFile(file, args, { windowsHide: true, timeout: opts.timeout ?? 120_000, env: { ...process.env, LC_MESSAGES: "C" }, ...opts }, (error, stdout, stderr) =>
-      resolve({ code: error ? (typeof error.code === "number" ? error.code : 1) : 0, stdout: String(stdout), stderr: String(stderr), error }),
-    );
+    let stdout = "";
+    let stderr = "";
+    let done = false;
+    const child = spawn(file, args, { windowsHide: true, env: { ...process.env, LC_MESSAGES: "C" }, stdio: ["ignore", "pipe", "pipe"] });
+    const finish = (code, error) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      setTimeout(() => { child.stdout.destroy(); child.stderr.destroy(); resolve({ code, stdout, stderr, error }); }, 100);
+    };
+    const timer = setTimeout(() => { try { child.kill(); } catch {} finish(1, new Error("tempo esgotado")); }, opts.timeout ?? 120_000);
+    child.stdout.on("data", (d) => { stdout += d; });
+    child.stderr.on("data", (d) => { stderr += d; });
+    child.on("error", (e) => finish(1, e));
+    child.on("exit", (code) => finish(code ?? 1, code ? new Error(`código ${code}`) : undefined));
   });
 }
 
