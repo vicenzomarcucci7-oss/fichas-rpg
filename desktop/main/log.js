@@ -10,10 +10,11 @@ function rotate(file) {
   } catch { /* arquivo ainda não existe */ }
 }
 
-function openLog(dir, name) {
+/** Abre um registro. Com stream: false, só prepara o caminho (o arquivo é escrito por outro processo). */
+function openLog(dir, name, { stream = true } = {}) {
   const file = path.join(dir, name);
   rotate(file);
-  return { file, stream: fs.createWriteStream(file, { flags: "a" }) };
+  return { file, stream: stream ? fs.createWriteStream(file, { flags: "a" }) : null };
 }
 
 function createLogger(dir) {

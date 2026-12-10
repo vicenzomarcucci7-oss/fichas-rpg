@@ -21,7 +21,8 @@ if (!app.requestSingleInstanceLock()) {
 function main() {
   const paths = resolvePaths();
   const log = createLogger(paths.logs);
-  const dbLog = openLog(paths.logs, "banco.log");
+  // O banco.log é escrito pelo próprio PostgreSQL: no Windows ele não abre um arquivo que o app esteja segurando.
+  const dbLog = openLog(paths.logs, "banco.log", { stream: false });
   const serverLog = openLog(paths.logs, "servidor.log");
   const workerLog = openLog(paths.logs, "processador-de-livros.log");
   log.info(`Fichas RPG ${app.getVersion()} iniciando (Electron ${process.versions.electron}, ${process.platform}-${process.arch}).`);
