@@ -68,8 +68,8 @@ function httpStatus(url) {
 
 /** Servidor do site (Next.js standalone). */
 class WebServer {
-  constructor({ dir, env, logStream, log }) {
-    Object.assign(this, { dir, env, logStream, log });
+  constructor({ dir, env, logStream, log, registry }) {
+    Object.assign(this, { dir, env, logStream, log, registry });
     this.child = null;
     this.port = null;
   }
@@ -79,9 +79,11 @@ class WebServer {
     this.stopping = false;
     this.child = nodeProcess("server.js", [], { cwd: this.dir, env: { ...this.env, PORT: String(port), HOSTNAME: "127.0.0.1" }, logStream: this.logStream });
     const child = this.child;
+    this.registry?.set("server", child.pid);
     let exited = false;
     child.once("exit", (code) => {
       exited = true;
+      this.registry?.set("server", null);
       if (!this.stopping) { this.log.error(`Servidor interno parou (código ${code}).`); this.onCrash?.(code); }
     });
     const t0 = Date.now();
@@ -102,8 +104,8 @@ class WebServer {
 
 /** Processador de livros: se cair, volta sozinho (com limite), sem derrubar o aplicativo. */
 class BookWorker {
-  constructor({ dir, env, logStream, log }) {
-    Object.assign(this, { dir, env, logStream, log });
+  constructor({ dir, env, logStream, log, registry }) {
+    Object.assign(this, { dir, env, logStream, log, registry });
     this.child = null;
     this.restarts = [];
     this.stopping = false;
@@ -111,8 +113,10 @@ class BookWorker {
   start() {
     this.stopping = false;
     this.child = nodeProcess("desktop-scripts/worker.cjs", [], { cwd: this.dir, env: this.env, logStream: this.logStream });
+    this.registry?.set("worker", this.child.pid);
     this.child.once("exit", (code) => {
       this.child = null;
+      this.registry?.set("worker", null);
       if (this.stopping) return;
       const now = Date.now();
       this.restarts = this.restarts.filter((t) => now - t < 60_000);

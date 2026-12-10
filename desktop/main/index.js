@@ -9,6 +9,7 @@ const config = require("./config");
 const { LocalDatabase, FriendlyError } = require("./database");
 const { migrate, listMigrations } = require("./migrate");
 const { freePort, runScript, WebServer, BookWorker } = require("./services");
+const { ProcessRegistry } = require("./leftovers");
 
 setupDataDir();
 if (!app.requestSingleInstanceLock()) {
@@ -31,6 +32,7 @@ function main() {
   let db = null;
   let server = null;
   let worker = null;
+  let registry = null;
   let state = "starting"; // starting | ready | error | stopping
   let origin = null;
   const splashFile = path.join(paths.resources, "splash.html");
@@ -84,6 +86,8 @@ function main() {
     const cfgState = await config.load(paths.config, log);
     const { cfg } = cfgState;
 
+    registry = registry || new ProcessRegistry(paths.config, log);
+    await registry.cleanup();
     db = new LocalDatabase({ binDir: paths.pgBin, dataDir: paths.db, configDir: paths.config, logFile: dbLog.file, password: cfg.dbPassword, log });
     await db.stopLeftover();
     const created = await db.ensureCluster();
@@ -111,11 +115,11 @@ function main() {
     }
 
     status("Preparando a biblioteca...");
-    server = new WebServer({ dir: paths.server, env, logStream: serverLog.stream, log });
+    server = new WebServer({ dir: paths.server, env, logStream: serverLog.stream, log, registry });
     await server.start(await freePort());
     origin = server.origin;
     server.onCrash = () => state === "ready" && fail(new FriendlyError("O servidor interno do Fichas RPG parou de funcionar."));
-    worker = new BookWorker({ dir: paths.server, env, logStream: workerLog.stream, log });
+    worker = new BookWorker({ dir: paths.server, env, logStream: workerLog.stream, log, registry });
     worker.start();
 
     status("Finalizando a inicialização...");

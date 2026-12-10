@@ -265,13 +265,16 @@ check(r.status === 200 && !r.body?.hasKey, "Chave de IA removida pela tela");
 
 // ---------------------------------------------------------------- 3) fechamento à força
 console.log("\n[3] Programa encerrado à força e aberto de novo");
-const mainPid = app.process().pid;
+// No Windows o processo aberto pelo Playwright pode ser só um intermediário: o processo principal
+// do aplicativo é outro. Encerra à força o principal de verdade (o que o usuário fecharia).
+const mainPid = await app.evaluate(() => process.pid);
 const before = await servicePids(app, D1);
 process.kill(mainPid, "SIGKILL");
+if (app.process().pid !== mainPid) { try { process.kill(app.process().pid, "SIGKILL"); } catch {} }
 let orphans = [];
 for (let i = 0; i < 20; i++) { await sleep(500); orphans = ["server", "worker"].filter((k) => alive(before[k])); if (!orphans.length) break; }
 check(!orphans.length, "Servidor e processador de livros terminam junto com o programa (mesmo à força)", orphans.join(", "));
-if (process.platform === "win32") {
+if (orphans.length && process.platform === "win32") {
   // Diagnóstico: quem do Fichas RPG ainda está vivo depois do encerramento forçado
   const list = spawnSync("powershell.exe", ["-NoProfile", "-Command", "Get-CimInstance Win32_Process | Where-Object { $_.ExecutablePath -like '*Fichas RPG*' -or $_.ExecutablePath -like '*embedded-postgres*' } | ForEach-Object { '{0} pai={1} {2}' -f $_.ProcessId, $_.ParentProcessId, ($_.CommandLine.Substring(0, [Math]::Min(220, $_.CommandLine.Length))) }"], { encoding: "utf8" });
   console.log(`    processos após o encerramento forçado (main=${mainPid}, server=${before.server}, worker=${before.worker}):\n${list.stdout}`);
