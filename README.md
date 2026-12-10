@@ -16,6 +16,7 @@ O Fichas RPG também existe como **programa para Windows 11**: instala com um ar
 3. Role a página até **Artifacts** e clique em **Fichas-RPG-instalador-windows**. Vem um arquivo `.zip`.
 4. Abra a pasta Downloads, clique com o botão direito no `.zip` → **Extrair tudo** → **Extrair**.
 5. Dentro dela está o instalador: **Fichas-RPG-Setup-1.0.0.exe** (o número muda a cada versão). O arquivo `.sha256` ao lado serve só para conferência técnica; pode ignorar.
+6. Tamanho: o instalador tem cerca de **146 MB**; depois de instalado, o programa ocupa cerca de **460 MB** (mais as suas fichas e livros).
 
 ### 2. Instalar
 
