@@ -73,7 +73,7 @@ await shot(page, "flow7-dados-op");
 
 // Configurações da IA
 await page.goto(`${BASE}/configuracoes`);
-check(await page.getByRole("heading", { name: "Inteligência artificial" }).isVisible(), "Tela Configurações abre pelo endereço /configuracoes");
+check(await page.getByRole("heading", { name: "Inteligência artificial" }).waitFor({ timeout: 15000 }).then(() => true, () => false), "Tela Configurações abre pelo endereço /configuracoes");
 const st = JSON.parse((await fetchBytes(ctx, "/api/settings/ai")).body.toString());
 check(st.allowed === true && !("apiKey" in st), "Servidor local permite cadastrar a chave e nunca devolve a chave", JSON.stringify(st).slice(0, 120));
 const prevHint = st.keyHint;
